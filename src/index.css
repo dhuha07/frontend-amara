@@ -500,3 +500,591 @@ html [data-rv="selesai"][data-lift]:hover {
     0 0 0 1px rgba(16, 185, 129, 0.16),
     0 22px 46px -22px rgba(15, 23, 42, 0.35);
 }
+/* =====================================================================
+   13. HALAMAN CHAT GAYA WHATSAPP
+   Warna chat memakai variabel sendiri (--wa-*) supaya tidak terpengaruh
+   aturan warna umum, dan terbaca baik di mode terang maupun gelap.
+   ===================================================================== */
+.wa-app {
+  --wa-panel: #ffffff;
+  --wa-header: #f0f2f5;
+  --wa-chat: #efeae2;
+  --wa-masuk: #ffffff;
+  --wa-keluar: #d9fdd3;
+  --wa-teks: #111b21;
+  --wa-teks-2: #667781;
+  --wa-garis: #e9edef;
+  --wa-hover: #f5f6f6;
+  --wa-aktif: #f0f2f5;
+  --wa-aksen: #00a884;
+  --wa-aksen-hover: #008f72;
+  --wa-lencana: #25d366;
+  --wa-lencana-teks: #ffffff;
+  --wa-input: #ffffff;
+  --wa-chip: #ffffff;
+  --wa-info: #fff5c4;
+  --wa-info-teks: #54656f;
+  --wa-avatar: #dfe5e7;
+  --wa-label-bot: #008069;
+  --wa-label-petugas: #027eb5;
+  --wa-pola: rgba(11, 20, 26, 0.05);
+  --wa-bayangan: rgba(11, 20, 26, 0.13);
+
+  display: flex;
+  height: calc(100vh - 3.5rem);
+  height: calc(100dvh - 3.5rem);
+  overflow: hidden;
+  background: var(--wa-panel);
+  color: var(--wa-teks);
+}
+html.dark .wa-app {
+  --wa-panel: #111b21;
+  --wa-header: #202c33;
+  --wa-chat: #0b141a;
+  --wa-masuk: #202c33;
+  --wa-keluar: #005c4b;
+  --wa-teks: #e9edef;
+  --wa-teks-2: #8696a0;
+  --wa-garis: #222d34;
+  --wa-hover: #202c33;
+  --wa-aktif: #2a3942;
+  --wa-aksen: #00a884;
+  --wa-aksen-hover: #06cf9c;
+  --wa-lencana: #00a884;
+  --wa-lencana-teks: #111b21;
+  --wa-input: #2a3942;
+  --wa-chip: #182229;
+  --wa-info: #182229;
+  --wa-info-teks: #ffd279;
+  --wa-avatar: #6a7175;
+  --wa-label-bot: #06cf9c;
+  --wa-label-petugas: #53bdeb;
+  --wa-pola: rgba(255, 255, 255, 0.035);
+  --wa-bayangan: rgba(0, 0, 0, 0.35);
+}
+
+/* ----- Panel daftar percakapan (kiri) ----- */
+.wa-daftar {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  background: var(--wa-panel);
+  border-right: 1px solid var(--wa-garis);
+}
+.wa-percakapan {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  background: var(--wa-chat);
+}
+.wa-sembunyi-hp {
+  display: none;
+}
+@media (min-width: 768px) {
+  .wa-daftar {
+    width: 340px;
+    flex: none;
+  }
+  .wa-sembunyi-hp {
+    display: flex;
+  }
+}
+@media (min-width: 1280px) {
+  .wa-daftar {
+    width: 400px;
+  }
+}
+
+.wa-header {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 0.75rem;
+  height: 3.75rem;
+  padding: 0 1rem;
+  background: var(--wa-header);
+  border-bottom: 1px solid var(--wa-garis);
+}
+.wa-judul {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--wa-teks);
+}
+.wa-ikon-btn {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 0;
+  border-radius: 9999px;
+  background: transparent;
+  color: var(--wa-teks-2);
+  cursor: pointer;
+}
+.wa-ikon-btn:hover {
+  background: var(--wa-aktif);
+}
+.wa-kembali {
+  margin-left: -0.5rem;
+}
+@media (min-width: 768px) {
+  .wa-kembali {
+    display: none;
+  }
+}
+
+.wa-cari {
+  flex: none;
+  padding: 0.5rem 0.75rem;
+  background: var(--wa-panel);
+  border-bottom: 1px solid var(--wa-garis);
+}
+.wa-cari-kotak {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 2.25rem;
+  padding: 0 0.75rem;
+  border-radius: 8px;
+  background: var(--wa-header);
+  color: var(--wa-teks-2);
+}
+.wa-cari-kotak:focus-within {
+  box-shadow: 0 0 0 2px var(--wa-aksen);
+}
+.wa-cari-kotak input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--wa-teks);
+  font-size: 0.875rem;
+}
+.wa-cari-kotak input:focus-visible {
+  outline: none;
+}
+
+.wa-daftar-isi {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+.wa-baris {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.7rem 1rem;
+  border: 0;
+  border-bottom: 1px solid var(--wa-garis);
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.wa-baris:hover {
+  background: var(--wa-hover);
+}
+.wa-baris:active {
+  transform: none;
+}
+.wa-baris-aktif,
+.wa-baris-aktif:hover {
+  background: var(--wa-aktif);
+}
+.wa-avatar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 49px;
+  height: 49px;
+  border-radius: 9999px;
+  background: var(--wa-avatar);
+  color: #ffffff;
+}
+.wa-avatar-kecil {
+  width: 40px;
+  height: 40px;
+}
+.wa-baris-isi {
+  flex: 1;
+  min-width: 0;
+}
+.wa-baris-atas,
+.wa-baris-bawah {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.wa-baris-bawah {
+  margin-top: 2px;
+}
+.wa-nama {
+  overflow: hidden;
+  font-size: 1rem;
+  font-weight: 500;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--wa-teks);
+}
+.wa-jam-daftar {
+  flex: none;
+  font-size: 0.75rem;
+  color: var(--wa-teks-2);
+}
+.wa-jam-daftar.wa-baru {
+  color: var(--wa-aksen);
+}
+.wa-cuplikan {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  font-size: 0.875rem;
+  color: var(--wa-teks-2);
+}
+.wa-cuplikan-teks {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.wa-tanda {
+  flex: none;
+  color: var(--wa-aksen);
+}
+.wa-lencana {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 9999px;
+  background: var(--wa-lencana);
+  color: var(--wa-lencana-teks);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+.wa-pesan-kosong {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 2rem 1rem;
+  text-align: center;
+  font-size: 0.875rem;
+  color: var(--wa-teks-2);
+}
+
+/* Kerangka saat memuat */
+.wa-skel {
+  pointer-events: none;
+}
+.wa-skel-bar {
+  background: var(--wa-garis);
+  border-radius: 6px;
+  animation: wa-denyut 1.4s ease-in-out infinite;
+}
+.wa-skel .wa-avatar {
+  border-radius: 9999px;
+}
+@keyframes wa-denyut {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+
+/* ----- Panel percakapan (kanan) ----- */
+.wa-judul-blok {
+  flex: 1;
+  min-width: 0;
+}
+.wa-sub {
+  overflow: hidden;
+  font-size: 0.8125rem;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--wa-teks-2);
+}
+.wa-mode-btn {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 0.4rem;
+  height: 2.25rem;
+  padding: 0 0.75rem;
+  border: 1px solid var(--wa-garis);
+  border-radius: 9999px;
+  background: var(--wa-panel);
+  color: var(--wa-teks);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+.wa-mode-btn:hover {
+  background: var(--wa-aktif);
+}
+@media (max-width: 479px) {
+  .wa-mode-btn span {
+    display: none;
+  }
+  .wa-mode-btn {
+    width: 2.25rem;
+    padding: 0;
+    justify-content: center;
+  }
+}
+
+.wa-bungkus-latar {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+.wa-latar {
+  flex: 1;
+  min-width: 0;
+  overflow-y: auto;
+  padding: 1rem 4%;
+  background-color: var(--wa-chat);
+  background-image:
+    radial-gradient(var(--wa-pola) 1.2px, transparent 1.2px),
+    radial-gradient(var(--wa-pola) 1.2px, transparent 1.2px);
+  background-size: 28px 28px;
+  background-position: 0 0, 14px 14px;
+}
+.wa-pesan-tengah {
+  padding: 2rem 1rem;
+  text-align: center;
+  font-size: 0.875rem;
+  color: var(--wa-teks-2);
+}
+.wa-hari {
+  display: flex;
+  justify-content: center;
+  margin: 0.75rem 0;
+}
+.wa-hari span {
+  padding: 0.25rem 0.65rem;
+  border-radius: 8px;
+  background: var(--wa-chip);
+  box-shadow: 0 1px 0.5px var(--wa-bayangan);
+  font-size: 0.75rem;
+  color: var(--wa-teks-2);
+}
+
+.wa-baris-pesan {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 2px;
+}
+.wa-awal {
+  margin-top: 8px;
+}
+.wa-masuk {
+  align-items: flex-start;
+}
+.wa-keluar {
+  align-items: flex-end;
+}
+.wa-gelembung {
+  position: relative;
+  max-width: min(82%, 34rem);
+  padding: 6px 8px 6px 9px;
+  border-radius: 8px;
+  box-shadow: 0 1px 0.5px var(--wa-bayangan);
+  font-size: 0.9375rem;
+  line-height: 1.35;
+  color: var(--wa-teks);
+}
+.wa-gelembung::after {
+  content: "";
+  display: block;
+  clear: both;
+}
+.wa-gel-masuk {
+  background: var(--wa-masuk);
+}
+.wa-gel-keluar {
+  background: var(--wa-keluar);
+}
+.wa-gel-masuk.wa-ekor {
+  border-top-left-radius: 0;
+}
+.wa-gel-keluar.wa-ekor {
+  border-top-right-radius: 0;
+}
+.wa-ekor::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: 8px;
+  height: 13px;
+  background: inherit;
+}
+.wa-gel-masuk.wa-ekor::before {
+  left: -8px;
+  clip-path: polygon(100% 0, 100% 100%, 0 0);
+}
+.wa-gel-keluar.wa-ekor::before {
+  right: -8px;
+  clip-path: polygon(0 0, 100% 0, 0 100%);
+}
+.wa-label {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 2px;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+.wa-label-bot {
+  color: var(--wa-label-bot);
+}
+.wa-label-petugas {
+  color: var(--wa-label-petugas);
+}
+.wa-teks {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.wa-tautan {
+  color: var(--wa-label-petugas);
+  text-decoration: underline;
+}
+.wa-meta {
+  float: right;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin: 6px 0 -3px 12px;
+  font-size: 0.6875rem;
+  color: var(--wa-teks-2);
+  user-select: none;
+}
+.wa-gagal {
+  margin-top: 2px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-size: 0.75rem;
+  color: #ea4335;
+  cursor: pointer;
+}
+
+.wa-turun {
+  position: absolute;
+  right: 1rem;
+  bottom: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 0;
+  border-radius: 9999px;
+  background: var(--wa-panel);
+  color: var(--wa-teks-2);
+  box-shadow: 0 2px 8px var(--wa-bayangan);
+  cursor: pointer;
+}
+
+.wa-info {
+  flex: none;
+  padding: 0.4rem 0.75rem;
+  background: var(--wa-info);
+  color: var(--wa-info-teks);
+  font-size: 0.75rem;
+  text-align: center;
+}
+.wa-susun {
+  display: flex;
+  flex: none;
+  align-items: flex-end;
+  gap: 0.5rem;
+  padding: 0.6rem 0.75rem;
+  background: var(--wa-header);
+}
+.wa-area {
+  flex: 1;
+  min-height: 2.5rem;
+  max-height: 140px;
+  padding: 0.6rem 0.85rem;
+  border: 0;
+  border-radius: 8px;
+  outline: none;
+  resize: none;
+  background: var(--wa-input);
+  color: var(--wa-teks);
+  font-size: 0.9375rem;
+  line-height: 1.35;
+}
+.wa-area:focus-visible {
+  outline: none;
+}
+.wa-kirim {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 0;
+  border-radius: 9999px;
+  background: var(--wa-aksen);
+  color: #ffffff;
+  cursor: pointer;
+}
+.wa-kirim:hover:not(:disabled) {
+  background: var(--wa-aksen-hover);
+}
+.wa-kirim:disabled {
+  opacity: 0.5;
+}
+
+/* Tampilan saat belum ada percakapan dipilih (desktop) */
+.wa-kosong {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 2rem;
+  text-align: center;
+  background: var(--wa-header);
+  color: var(--wa-teks-2);
+}
+.wa-kosong h2 {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 300;
+  color: var(--wa-teks);
+}
+.wa-kosong p {
+  max-width: 24rem;
+  margin: 0;
+  
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+.wa-kosong-ikon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 5rem;
+  height: 5rem;
+  border-radius: 9999px;
+  background: var(--wa-avatar);
+  color: #ffffff;
+}

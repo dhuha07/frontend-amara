@@ -41,7 +41,7 @@ export default function ScanWA() {
       <div className="mb-6">
         <h2 className="text-xl font-bold text-gray-900 dark:text-white">Scan WhatsApp</h2>
         <p className="mt-1 text-sm text-gray-600 dark:text-gray-400">
-          Hubungkan WhatsApp Fonnte ke AMARA Bot tanpa buka dashboard Fonnte.
+          Hubungkan WhatsApp Fonnte ke AMARA Bot.
         </p>
       </div>
 

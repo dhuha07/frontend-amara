@@ -22,7 +22,7 @@ export function AuthProvider({ children }) {
 
   const nilai = useMemo(() => ({ pengguna, masuk, keluar }), [pengguna, masuk, keluar]);
 
-  return <AuthContext.Provider value={nilai}>{children}</AuthContext.Provider>;
+  return <AuthContext.Provider value={nilai}>{chushildren}</AuthContext.Provider>;
 }
 
 export function useAuth() {
