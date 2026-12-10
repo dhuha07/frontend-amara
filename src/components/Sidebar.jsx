@@ -1,4 +1,4 @@
-import { useEffect, useState, useRef } from "react";
+import { useEffect, useState, useRef, useCallback, useLayoutEffect } from "react";
 import { NavLink, useLocation, useNavigate } from "react-router-dom";
 import toast from "react-hot-toast";
 import {
@@ -40,6 +40,37 @@ export default function Sidebar({ open, onClose, collapsed = false }) {
   const [menuProfil, setMenuProfil] = useState(false);
   const [animKey, setAnimKey] = useState(0);
   const profilRef = useRef(null);
+  const daftarRef = useRef(null);
+  const [pil, setPil] = useState(null);
+
+  // Ukur posisi menu aktif untuk memindahkan pil kaca
+  const ukurPil = useCallback(() => {
+    const wadah = daftarRef.current;
+    if (!wadah) return;
+    const aktif = wadah.querySelector('a[aria-current="page"]');
+    if (!aktif) {
+      setPil(null);
+      return;
+    }
+    const w = wadah.getBoundingClientRect();
+    const a = aktif.getBoundingClientRect();
+    if (!a.height) return;
+    setPil({ top: a.top - w.top + 2, height: Math.max(a.height - 4, 36) });
+  }, []);
+
+  useLayoutEffect(() => {
+    ukurPil();
+    const wadah = daftarRef.current;
+    if (!wadah || typeof ResizeObserver === "undefined") return;
+    const ro = new ResizeObserver(ukurPil);
+    ro.observe(wadah);
+    window.addEventListener("resize", ukurPil);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener("resize", ukurPil);
+    };
+  }, [ukurPil, location.pathname, collapsed, animKey]);
+
 
   // Mainkan ulang animasi masuk saat drawer dibuka (HP)
   useEffect(() => {
@@ -193,7 +224,14 @@ export default function Sidebar({ open, onClose, collapsed = false }) {
           >
             Menu Utama
           </p>
-          <div className="space-y-1">
+          <div className="relative space-y-1" ref={daftarRef}>
+            {pil && (
+              <span
+                className="sb-glass-pil"
+                aria-hidden="true"
+                style={{ transform: `translate3d(0, ${pil.top}px, 0)`, height: `${pil.height}px` }}
+              />
+            )}
             {MENU.map(({ to, label, icon: Icon }, i) => (
               <NavLink
                 key={to}
@@ -202,12 +240,12 @@ export default function Sidebar({ open, onClose, collapsed = false }) {
                 title={label}
                 style={{ "--d": `${JEDA_AWAL + i * JEDA_MENU}ms` }}
                 className={({ isActive }) =>
-                  `sb2-link sb2-masuk flex min-h-[48px] items-center gap-3 border-l-4 px-4 py-3 text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-emerald md:justify-center md:px-0 ${
+                  `sb2-link sb2-masuk relative z-10 flex min-h-[48px] items-center gap-3 border-l-4 border-transparent px-4 py-3 text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-emerald md:justify-center md:px-0 ${
                     collapsed ? "" : "lg:justify-start lg:px-4"
                   } ${
                     isActive
-                      ? "border-emerald bg-white/15 text-white"
-                      : "border-transparent text-blue-100 hover:bg-white/10"
+                      ? "text-white"
+                      : "text-blue-100 hover:bg-white/10"
                   }`
                 }
               >

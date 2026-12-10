@@ -32,6 +32,11 @@ export default function Topbar({ onMenuClick, onToggleCollapse, collapsed = fals
 
   const toggleDarkMode = () => {
     const root = document.documentElement;
+    // Matikan blur sekejap supaya repaint tema tidak tersendat
+    root.classList.add("ganti-tema");
+    window.clearTimeout(toggleDarkMode._t);
+    toggleDarkMode._t = window.setTimeout(() => root.classList.remove("ganti-tema"), 340);
+
     if (isDark) {
       root.classList.remove("dark");
       localStorage.setItem("theme", "light");
@@ -139,16 +144,21 @@ export default function Topbar({ onMenuClick, onToggleCollapse, collapsed = fals
       </h1>
 
       <div className="ml-auto flex items-center gap-2 sm:gap-3">
-        {/* Switch Dark Mode iPhone style */}
+        {/* Switch Dark Mode gaya kaca iOS */}
         <button
           type="button"
           onClick={toggleDarkMode}
           aria-label="Ubah tema gelap atau terang"
+          aria-pressed={isDark}
           title={isDark ? "Beralih ke Terang" : "Beralih ke Gelap"}
-          className={`relative inline-flex h-[30px] w-[56px] shrink-0 items-center rounded-full p-1 transition-colors duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald focus-visible:ring-offset-2 focus-visible:ring-offset-navy ${isDark ? "bg-emerald" : "bg-white dark:bg-gray-800/20"}`}
+          className={`glass-switch inline-flex h-[32px] w-[60px] shrink-0 items-center p-[3px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald focus-visible:ring-offset-2 focus-visible:ring-offset-navy ${
+            isDark ? "is-dark" : "is-light"
+          }`}
         >
-          <span className={`inline-flex h-6 w-6 items-center justify-center rounded-full bg-white dark:bg-gray-800 shadow-lg transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] will-change-transform ${isDark ? "translate-x-[26px]" : "translate-x-0"}`}>
-            {isDark ? <Sun size={14} className="text-amber-500" /> : <Moon size={14} className="text-navy" />}
+          <span
+            className={`glass-switch-knob h-[24px] w-[24px] ${isDark ? "translate-x-[26px]" : "translate-x-0"}`}
+          >
+            {isDark ? <Sun size={13} className="relative z-10 text-amber-500" /> : <Moon size={13} className="relative z-10 text-navy" />}
           </span>
         </button>
         {/* Lonceng notifikasi */}
