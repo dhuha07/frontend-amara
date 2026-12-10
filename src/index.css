@@ -1198,3 +1198,53 @@ html.dark .kaca {
   :root { --kaca-blur: 8px; }
   [data-rv="tunggu"] { filter: none; }
 }
+
+/* =====================================================================
+   15. KACA TINGKAT 2 (lebih terasa)
+   Aurora dipindah ke BELAKANG isi halaman supaya kartu kaca punya warna
+   untuk ditembus. Warna aurora tetap yang lama (navy, emerald, biru).
+   Blur kartu hanya di layar lebar dengan mouse, supaya HP tetap ringan.
+   Hapus bagian 15 ini saja untuk kembali ke tingkat 1.
+   ===================================================================== */
+:root {
+  --aurora: 1.7;                 /* sebelumnya 1; makin besar makin terasa */
+  --kaca-kartu-blur: 14px;
+  --kaca-kartu-alfa-terang: 0.62;
+  --kaca-kartu-alfa-gelap: 0.5;
+}
+
+/* Aurora di belakang isi (tadinya di depan) dan pembungkus tidak menutupinya */
+body::after {
+  z-index: -1;
+}
+.bg-app {
+  background-color: transparent;
+}
+
+@media (min-width: 1024px) and (hover: hover) {
+  html:not(.dark) .bg-white:is([data-rv="tunggu"], [data-rv="masuk"], [data-rv="selesai"]),
+  html:not(.dark) .kaca {
+    background-color: rgba(255, 255, 255, var(--kaca-kartu-alfa-terang));
+    -webkit-backdrop-filter: blur(var(--kaca-kartu-blur)) saturate(170%);
+    backdrop-filter: blur(var(--kaca-kartu-blur)) saturate(170%);
+  }
+  html.dark .bg-white:is([data-rv="tunggu"], [data-rv="masuk"], [data-rv="selesai"]),
+  html.dark .kaca {
+    background-color: rgba(31, 41, 55, var(--kaca-kartu-alfa-gelap));
+    -webkit-backdrop-filter: blur(var(--kaca-kartu-blur)) saturate(170%);
+    backdrop-filter: blur(var(--kaca-kartu-blur)) saturate(170%);
+  }
+}
+
+/* Tepi kilau sedikit lebih jelas */
+:root { --kaca-kilau: rgba(255, 255, 255, 0.7); --kaca-tepi: rgba(255, 255, 255, 0.6); }
+html.dark { --kaca-kilau: rgba(255, 255, 255, 0.14); --kaca-tepi: rgba(255, 255, 255, 0.1); }
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  html:not(.dark) .bg-white:is([data-rv]), html:not(.dark) .kaca { background-color: #ffffff; }
+  html.dark .bg-white:is([data-rv]), html.dark .kaca { background-color: #1f2937; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  html:not(.dark) .bg-white:is([data-rv]), html:not(.dark) .kaca { background-color: #ffffff; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  html.dark .bg-white:is([data-rv]), html.dark .kaca { background-color: #1f2937; -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
