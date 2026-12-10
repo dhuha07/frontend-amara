@@ -43,7 +43,8 @@ export default function Sidebar({ open, onClose, collapsed = false }) {
   const daftarRef = useRef(null);
   const [pil, setPil] = useState(null);
 
-  // Ukur posisi menu aktif untuk memindahkan pil kaca
+  // Ukur posisi menu aktif untuk memindahkan pil kaca.
+  // Pakai offsetTop/offsetHeight: tidak terpengaruh transform animasi masuk.
   const ukurPil = useCallback(() => {
     const wadah = daftarRef.current;
     if (!wadah) return;
@@ -52,10 +53,13 @@ export default function Sidebar({ open, onClose, collapsed = false }) {
       setPil(null);
       return;
     }
-    const w = wadah.getBoundingClientRect();
-    const a = aktif.getBoundingClientRect();
-    if (!a.height) return;
-    setPil({ top: a.top - w.top + 2, height: Math.max(a.height - 4, 36) });
+    const tinggi = aktif.offsetHeight;
+    if (!tinggi) return;
+    setPil((lama) => {
+      const baru = { top: aktif.offsetTop + 2, height: Math.max(tinggi - 4, 36) };
+      if (lama && lama.top === baru.top && lama.height === baru.height) return lama;
+      return baru;
+    });
   }, []);
 
   useLayoutEffect(() => {
