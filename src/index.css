@@ -1090,161 +1090,166 @@ html.dark .wa-app {
 }
 
 /* =====================================================================
-   14. KACA (liquid glass), PERMUKAAN TERPILIH SAJA
-   Warna dasar tidak diubah: semua memakai variabel palet yang sudah ada
-   (--c-surface, navy #1e3a8a). Hanya tampilan permukaan yang diberi efek.
-   Aturan performa: blur nyata HANYA di header (isi halaman bergulir di
-   bawahnya) dan pop-up kecil. Kartu dan panel cukup transparansi + kilau
-   tepi, tanpa blur, jadi tetap ringan. Halaman chat (.wa-*) tetap solid.
-   Seluruh bagian ini bisa dihapus tanpa memengaruhi bagian lain.
+   14. LIQUID GLASS GAYA iOS 26
+   Ubin kaca tebal: latar buram dan jenuh, tepi kilau terang di sudut atas
+   kiri, cahaya dalam lembut. Latar berwarna (navy, biru, emerald, indigo)
+   diletakkan di BELAKANG isi supaya kaca punya warna untuk ditembus.
+   Atur kekuatan lewat variabel --g-* di bawah. Hapus seluruh bagian 14
+   untuk kembali ke tampilan sebelum kaca.
+   Halaman chat (.wa-*) tetap solid.
    ===================================================================== */
 :root {
-  --kaca-blur: 14px;            /* kekuatan blur header dan pop-up */
-  --kaca-jenuh: 150%;           /* saturasi latar yang terlihat tembus */
-  --kaca-header-alfa: 0.94;     /* 1 = navy persis seperti semula */
-  --kaca-surface-alfa: 88%;     /* persen warna permukaan, sisanya tembus */
-  --kaca-kilau: rgba(255, 255, 255, 0.55);
-  --kaca-tepi: rgba(255, 255, 255, 0.5);
+  --g-blur: 24px;              /* kekuatan buram */
+  --g-sat: 180%;               /* kejenuhan warna di balik kaca */
+  --g-isi: rgba(255, 255, 255, 0.26);
+  --g-rim-terang: rgba(255, 255, 255, 0.9);
+  --g-rim-redup: rgba(255, 255, 255, 0.3);
+  --g-bayangan: 0 20px 44px -20px rgba(15, 23, 42, 0.4);
+  --g-orb: 1;                  /* kekuatan warna latar: 0 mati, 1 normal, 1.4 pekat */
+  --g-sidebar-alfa: 0.72;      /* 1 = navy solid seperti semula */
+  --g-header-alfa: 0.78;       /* 1 = navy solid seperti semula */
 }
 html.dark {
-  --kaca-kilau: rgba(255, 255, 255, 0.08);
-  --kaca-tepi: rgba(255, 255, 255, 0.07);
+  --g-isi: rgba(255, 255, 255, 0.075);
+  --g-rim-terang: rgba(255, 255, 255, 0.42);
+  --g-rim-redup: rgba(255, 255, 255, 0.09);
+  --g-bayangan: 0 22px 46px -20px rgba(0, 0, 0, 0.7);
 }
 
-/* ----- 14a. Header: kaca nyata (isi halaman terlihat tembus saat bergulir) ----- */
+/* ----- 14a. Latar berwarna di belakang isi (statis, tanpa animasi) ----- */
+.bg-app {
+  background-color: transparent;
+}
+body::after {
+  z-index: -1;
+  opacity: var(--g-orb);
+  background:
+    radial-gradient(70% 60% at 8% 0%, rgba(59, 130, 246, 0.68), transparent 72%),
+    radial-gradient(60% 55% at 100% 6%, rgba(16, 185, 129, 0.55), transparent 72%),
+    radial-gradient(70% 60% at 78% 100%, rgba(99, 102, 241, 0.58), transparent 72%),
+    radial-gradient(55% 55% at 0% 100%, rgba(30, 58, 138, 0.5), transparent 72%);
+}
+html.dark body::after {
+  background:
+    radial-gradient(55% 45% at 8% 0%, rgba(59, 130, 246, 0.5), transparent 70%),
+    radial-gradient(45% 40% at 100% 6%, rgba(16, 185, 129, 0.32), transparent 70%),
+    radial-gradient(60% 50% at 78% 100%, rgba(99, 102, 241, 0.42), transparent 70%),
+    radial-gradient(42% 42% at 0% 100%, rgba(30, 58, 138, 0.55), transparent 70%);
+}
+
+/* ----- 14b. Ubin kaca: kartu dan panel di area isi ----- */
+html:is(.dark, :not(.dark)) main .rounded-xl.bg-white,
+html:is(.dark, :not(.dark)) .kaca {
+  border-radius: 22px;
+  background-color: var(--g-isi);
+  background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0) 42%);
+  border: 1px solid var(--g-rim-redup);
+  box-shadow:
+    inset 1.5px 1.5px 1px -0.5px var(--g-rim-terang),
+    inset -1px -1px 1px -0.5px var(--g-rim-redup),
+    inset 0 0 22px rgba(255, 255, 255, 0.07),
+    var(--g-bayangan);
+}
+@media (min-width: 1024px) and (hover: hover) {
+  html:is(.dark, :not(.dark)) main .rounded-xl.bg-white,
+  html:is(.dark, :not(.dark)) .kaca {
+    -webkit-backdrop-filter: blur(var(--g-blur)) saturate(var(--g-sat));
+    backdrop-filter: blur(var(--g-blur)) saturate(var(--g-sat));
+  }
+}
+
+/* ----- 14c. Header dan sidebar: navy tembus pandang ----- */
 header.bg-navy {
-  background-color: rgba(30, 58, 138, var(--kaca-header-alfa));
-  -webkit-backdrop-filter: blur(var(--kaca-blur)) saturate(var(--kaca-jenuh));
-  backdrop-filter: blur(var(--kaca-blur)) saturate(var(--kaca-jenuh));
+  background-color: rgba(30, 58, 138, var(--g-header-alfa));
+  -webkit-backdrop-filter: blur(var(--g-blur)) saturate(var(--g-sat));
+  backdrop-filter: blur(var(--g-blur)) saturate(var(--g-sat));
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.14),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.06),
-    0 8px 24px -14px rgba(15, 23, 42, 0.45);
+    inset 0 1px 0 rgba(255, 255, 255, 0.32),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.1),
+    0 10px 30px -16px rgba(15, 23, 42, 0.5);
 }
-
-/* ----- 14b. Sidebar: tetap navy utuh, ditambah kilau tepi ----- */
 aside.bg-navy {
+  background-color: rgba(30, 58, 138, var(--g-sidebar-alfa));
+  -webkit-backdrop-filter: blur(var(--g-blur)) saturate(var(--g-sat));
+  backdrop-filter: blur(var(--g-blur)) saturate(var(--g-sat));
+  border-right: 1px solid rgba(255, 255, 255, 0.2);
   box-shadow:
-    inset -1px 0 0 rgba(255, 255, 255, 0.1),
-    inset 0 1px 0 rgba(255, 255, 255, 0.16),
-    10px 0 30px -22px rgba(15, 23, 42, 0.5);
+    inset 1.5px 1.5px 1px -0.5px rgba(255, 255, 255, 0.35),
+    inset -1px 0 0 rgba(255, 255, 255, 0.12),
+    14px 0 40px -24px rgba(0, 0, 0, 0.55);
 }
 
-/* ----- 14c. Kartu ringkasan: kilau tepi atas dan sapuan cahaya diagonal ----- */
-html:not(.dark) .bg-white:is([data-rv="tunggu"], [data-rv="masuk"], [data-rv="selesai"]) {
-  background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0) 45%);
-  border-color: var(--kaca-tepi);
-  box-shadow:
-    inset 0 1px 0 var(--kaca-kilau),
-    0 1px 2px rgba(15, 23, 42, 0.04),
-    0 14px 34px -20px rgba(15, 23, 42, 0.2);
-}
-html.dark .bg-white:is([data-rv="tunggu"], [data-rv="masuk"], [data-rv="selesai"]) {
-  background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0) 45%);
-  border-color: var(--kaca-tepi);
-  box-shadow:
-    inset 0 1px 0 var(--kaca-kilau),
-    0 16px 36px -22px rgba(0, 0, 0, 0.6);
-}
-html [data-rv="selesai"][data-lift]:hover {
-  box-shadow:
-    inset 0 1px 0 var(--kaca-kilau),
-    0 0 0 1px rgba(16, 185, 129, 0.16),
-    0 22px 46px -22px rgba(15, 23, 42, 0.35);
-}
-
-/* ----- 14d. Panel opt-in: tambahkan class "kaca" pada elemen yang diinginkan ----- */
-html:not(.dark) .kaca,
-html.dark .kaca {
-  background-color: color-mix(in srgb, var(--c-surface) var(--kaca-surface-alfa), transparent);
-  background-image: linear-gradient(135deg, var(--kaca-kilau), rgba(255, 255, 255, 0) 40%);
-  border-color: var(--kaca-tepi);
-  box-shadow:
-    inset 0 1px 0 var(--kaca-kilau),
-    0 14px 34px -22px rgba(15, 23, 42, 0.22);
-}
-
-/* ----- 14e. Dropdown dan pop-up kecil: kaca nyata (area kecil, aman) ----- */
+/* ----- 14d. Dropdown dan pop-up ----- */
 .pop-masuk,
 .pop-atas {
-  background-color: color-mix(in srgb, var(--c-surface) 90%, transparent);
-  -webkit-backdrop-filter: blur(var(--kaca-blur)) saturate(var(--kaca-jenuh));
-  backdrop-filter: blur(var(--kaca-blur)) saturate(var(--kaca-jenuh));
-  box-shadow: inset 0 1px 0 var(--kaca-kilau), 0 18px 40px -18px rgba(15, 23, 42, 0.35);
+  background-color: color-mix(in srgb, var(--c-surface) 62%, transparent);
+  -webkit-backdrop-filter: blur(var(--g-blur)) saturate(var(--g-sat));
+  backdrop-filter: blur(var(--g-blur)) saturate(var(--g-sat));
+  border: 1px solid var(--g-rim-redup);
+  box-shadow:
+    inset 1.5px 1.5px 1px -0.5px var(--g-rim-terang),
+    0 18px 40px -18px rgba(15, 23, 42, 0.4);
+}
+
+/* ----- 14e. Geser di sidebar: lensa kaca yang mengikuti jari ----- */
+aside a,
+aside button {
+  -webkit-user-drag: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+aside .sb3-link {
+  touch-action: none; /* sentuhan di menu dipakai untuk menggeser, bukan menggulir */
+}
+.geser-lensa {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  top: 0;
+  z-index: 5;
+  border-radius: 16px;
+  pointer-events: none;
+  opacity: 0;
+  background: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  -webkit-backdrop-filter: blur(8px) saturate(200%) brightness(1.18);
+  backdrop-filter: blur(8px) saturate(200%) brightness(1.18);
+  box-shadow:
+    inset 2px 2px 2px -1px rgba(255, 255, 255, 0.7),
+    inset -1px -1px 2px -1px rgba(255, 255, 255, 0.3),
+    0 10px 28px -8px rgba(0, 0, 0, 0.45);
+  will-change: transform;
+  transition: opacity 0.2s ease;
+}
+.geser-lensa.aktif {
+  opacity: 1;
+  scale: 1.04;
+  transition:
+    transform 0.5s cubic-bezier(0.19, 1, 0.22, 1),
+    height 0.4s cubic-bezier(0.19, 1, 0.22, 1),
+    scale 0.3s ease-out;
 }
 
 /* ----- 14f. Pengaman performa dan kompatibilitas ----- */
-/* Browser tanpa backdrop-filter: kembali ke warna solid seperti semula */
+@media (max-width: 1023px) {
+  :root { --g-blur: 14px; }
+}
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  header.bg-navy { background-color: #1e3a8a; }
+  header.bg-navy, aside.bg-navy { background-color: #1e3a8a; }
+  html:not(.dark) main .rounded-xl.bg-white, html:not(.dark) .kaca { background-color: #ffffff; }
+  html.dark main .rounded-xl.bg-white, html.dark .kaca { background-color: #1f2937; }
   .pop-masuk, .pop-atas { background-color: var(--c-surface); }
 }
-/* Pengguna yang meminta transparansi dikurangi (pengaturan sistem) */
 @media (prefers-reduced-transparency: reduce) {
-  header.bg-navy {
+  header.bg-navy, aside.bg-navy {
     background-color: #1e3a8a;
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
-  .pop-masuk, .pop-atas {
-    background-color: var(--c-surface);
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-  }
+  html:not(.dark) main .rounded-xl.bg-white, html:not(.dark) .kaca { background-color: #ffffff; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  html.dark main .rounded-xl.bg-white, html.dark .kaca { background-color: #1f2937; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .pop-masuk, .pop-atas { background-color: var(--c-surface); -webkit-backdrop-filter: none; backdrop-filter: none; }
 }
-/* HP dan layar kecil: blur lebih tipis, dan animasi blur kartu dimatikan
-   (animasi filter di banyak kartu sekaligus paling berat di perangkat lemah) */
-@media (max-width: 767px) {
-  :root { --kaca-blur: 8px; }
-  [data-rv="tunggu"] { filter: none; }
-}
-
-/* =====================================================================
-   15. KACA TINGKAT 2 (lebih terasa)
-   Aurora dipindah ke BELAKANG isi halaman supaya kartu kaca punya warna
-   untuk ditembus. Warna aurora tetap yang lama (navy, emerald, biru).
-   Blur kartu hanya di layar lebar dengan mouse, supaya HP tetap ringan.
-   Hapus bagian 15 ini saja untuk kembali ke tingkat 1.
-   ===================================================================== */
-:root {
-  --aurora: 1.7;                 /* sebelumnya 1; makin besar makin terasa */
-  --kaca-kartu-blur: 14px;
-  --kaca-kartu-alfa-terang: 0.62;
-  --kaca-kartu-alfa-gelap: 0.5;
-}
-
-/* Aurora di belakang isi (tadinya di depan) dan pembungkus tidak menutupinya */
-body::after {
-  z-index: -1;
-}
-.bg-app {
-  background-color: transparent;
-}
-
-@media (min-width: 1024px) and (hover: hover) {
-  html:not(.dark) .bg-white:is([data-rv="tunggu"], [data-rv="masuk"], [data-rv="selesai"]),
-  html:not(.dark) .kaca {
-    background-color: rgba(255, 255, 255, var(--kaca-kartu-alfa-terang));
-    -webkit-backdrop-filter: blur(var(--kaca-kartu-blur)) saturate(170%);
-    backdrop-filter: blur(var(--kaca-kartu-blur)) saturate(170%);
-  }
-  html.dark .bg-white:is([data-rv="tunggu"], [data-rv="masuk"], [data-rv="selesai"]),
-  html.dark .kaca {
-    background-color: rgba(31, 41, 55, var(--kaca-kartu-alfa-gelap));
-    -webkit-backdrop-filter: blur(var(--kaca-kartu-blur)) saturate(170%);
-    backdrop-filter: blur(var(--kaca-kartu-blur)) saturate(170%);
-  }
-}
-
-/* Tepi kilau sedikit lebih jelas */
-:root { --kaca-kilau: rgba(255, 255, 255, 0.7); --kaca-tepi: rgba(255, 255, 255, 0.6); }
-html.dark { --kaca-kilau: rgba(255, 255, 255, 0.14); --kaca-tepi: rgba(255, 255, 255, 0.1); }
-
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  html:not(.dark) .bg-white:is([data-rv]), html:not(.dark) .kaca { background-color: #ffffff; }
-  html.dark .bg-white:is([data-rv]), html.dark .kaca { background-color: #1f2937; }
-}
-@media (prefers-reduced-transparency: reduce) {
-  html:not(.dark) .bg-white:is([data-rv]), html:not(.dark) .kaca { background-color: #ffffff; -webkit-backdrop-filter: none; backdrop-filter: none; }
-  html.dark .bg-white:is([data-rv]), html.dark .kaca { background-color: #1f2937; -webkit-backdrop-filter: none; backdrop-filter: none; }
+@media (prefers-reduced-motion: reduce) {
+  .geser-lensa, .geser-lensa.aktif { transition: none; }
 }

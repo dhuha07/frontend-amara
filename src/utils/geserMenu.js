@@ -9,11 +9,11 @@ const AMBANG = 8; // piksel sebelum dianggap menggeser, bukan mengetuk
 const LAYAR_HP = 768;
 
 // Fisika lensa (piksel dan detik)
-const KEKAKUAN = 420; // makin besar, makin cepat menempel ke menu
-const REDAMAN = 28; // makin kecil, makin banyak pantulan
-const TARIK_JARI = 0.32; // seberapa condong lensa ke arah jari
+const KEKAKUAN = 320; // makin besar, makin cepat menempel ke menu
+const REDAMAN = 24; // makin kecil, makin banyak pantulan
+const TARIK_JARI = 0.45; // seberapa condong lensa ke arah jari
 const TARIK_MAKS = 14; // batas condong (piksel)
-const REGANG_MAKS = 0.2; // batas melar saat bergerak cepat
+const REGANG_MAKS = 0.3; // batas melar saat bergerak cepat
 const SKALA_TEKAN = 1.045; // lensa sedikit membesar saat disentuh
 
 export function pasangGeserMenu(ambil) {

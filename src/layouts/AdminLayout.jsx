@@ -2,6 +2,7 @@ import { useState, useCallback } from "react";
 import { Outlet, useLocation } from "react-router-dom";
 import Sidebar from "../components/Sidebar";
 import Topbar from "../components/Topbar";
+import GeserMenu from "../components/GeserMenu";
 
 const KUNCI_LIPAT = "amara_sidebar_lipat";
 
@@ -37,6 +38,8 @@ export default function AdminLayout() {
 
   return (
     <div className="min-h-screen bg-app">
+      {/* Gerakan geser untuk sidebar (pilih menu, buka/tutup di HP) */}
+      <GeserMenu terbuka={sidebarOpen} onBuka={bukaSidebar} onTutup={tutupSidebar} />
       <Sidebar open={sidebarOpen} onClose={tutupSidebar} collapsed={collapsed} />
       <Topbar
         onMenuClick={bukaSidebar}
