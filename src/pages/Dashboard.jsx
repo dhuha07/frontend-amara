@@ -140,7 +140,7 @@ export default function Dashboard() {
       {/* Dua kolom: notifikasi dan laporan terbaru */}
       <div className="mt-4 grid grid-cols-1 gap-4 md:mt-6 md:gap-6 lg:grid-cols-2">
         {/* Notifikasi Penting */}
-        <section className="rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 shadow-sm">
+        <section className="kaca rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 shadow-sm">
           <div className="flex items-center gap-2 border-b border-gray-200 dark:border-gray-700 p-4 md:px-5">
             <Bell size={18} className="text-navy" aria-hidden="true" />
             <h3 className="text-base font-semibold text-gray-900 dark:text-gray-100">Notifikasi Penting</h3>
@@ -185,7 +185,7 @@ export default function Dashboard() {
         </section>
 
         {/* Laporan Terbaru */}
-        <section className="rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 shadow-sm">
+        <section className="kaca rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 shadow-sm">
           <div className="flex items-center justify-between gap-2 border-b border-gray-200 dark:border-gray-700 p-4 md:px-5">
             <div className="flex items-center gap-2">
               <FileText size={18} className="text-navy" aria-hidden="true" />

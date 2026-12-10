@@ -1088,3 +1088,113 @@ html.dark .wa-app {
   background: var(--wa-avatar);
   color: #ffffff;
 }
+
+/* =====================================================================
+   14. KACA (liquid glass), PERMUKAAN TERPILIH SAJA
+   Warna dasar tidak diubah: semua memakai variabel palet yang sudah ada
+   (--c-surface, navy #1e3a8a). Hanya tampilan permukaan yang diberi efek.
+   Aturan performa: blur nyata HANYA di header (isi halaman bergulir di
+   bawahnya) dan pop-up kecil. Kartu dan panel cukup transparansi + kilau
+   tepi, tanpa blur, jadi tetap ringan. Halaman chat (.wa-*) tetap solid.
+   Seluruh bagian ini bisa dihapus tanpa memengaruhi bagian lain.
+   ===================================================================== */
+:root {
+  --kaca-blur: 14px;            /* kekuatan blur header dan pop-up */
+  --kaca-jenuh: 150%;           /* saturasi latar yang terlihat tembus */
+  --kaca-header-alfa: 0.94;     /* 1 = navy persis seperti semula */
+  --kaca-surface-alfa: 88%;     /* persen warna permukaan, sisanya tembus */
+  --kaca-kilau: rgba(255, 255, 255, 0.55);
+  --kaca-tepi: rgba(255, 255, 255, 0.5);
+}
+html.dark {
+  --kaca-kilau: rgba(255, 255, 255, 0.08);
+  --kaca-tepi: rgba(255, 255, 255, 0.07);
+}
+
+/* ----- 14a. Header: kaca nyata (isi halaman terlihat tembus saat bergulir) ----- */
+header.bg-navy {
+  background-color: rgba(30, 58, 138, var(--kaca-header-alfa));
+  -webkit-backdrop-filter: blur(var(--kaca-blur)) saturate(var(--kaca-jenuh));
+  backdrop-filter: blur(var(--kaca-blur)) saturate(var(--kaca-jenuh));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.06),
+    0 8px 24px -14px rgba(15, 23, 42, 0.45);
+}
+
+/* ----- 14b. Sidebar: tetap navy utuh, ditambah kilau tepi ----- */
+aside.bg-navy {
+  box-shadow:
+    inset -1px 0 0 rgba(255, 255, 255, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    10px 0 30px -22px rgba(15, 23, 42, 0.5);
+}
+
+/* ----- 14c. Kartu ringkasan: kilau tepi atas dan sapuan cahaya diagonal ----- */
+html:not(.dark) .bg-white:is([data-rv="tunggu"], [data-rv="masuk"], [data-rv="selesai"]) {
+  background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0) 45%);
+  border-color: var(--kaca-tepi);
+  box-shadow:
+    inset 0 1px 0 var(--kaca-kilau),
+    0 1px 2px rgba(15, 23, 42, 0.04),
+    0 14px 34px -20px rgba(15, 23, 42, 0.2);
+}
+html.dark .bg-white:is([data-rv="tunggu"], [data-rv="masuk"], [data-rv="selesai"]) {
+  background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0) 45%);
+  border-color: var(--kaca-tepi);
+  box-shadow:
+    inset 0 1px 0 var(--kaca-kilau),
+    0 16px 36px -22px rgba(0, 0, 0, 0.6);
+}
+html [data-rv="selesai"][data-lift]:hover {
+  box-shadow:
+    inset 0 1px 0 var(--kaca-kilau),
+    0 0 0 1px rgba(16, 185, 129, 0.16),
+    0 22px 46px -22px rgba(15, 23, 42, 0.35);
+}
+
+/* ----- 14d. Panel opt-in: tambahkan class "kaca" pada elemen yang diinginkan ----- */
+html:not(.dark) .kaca,
+html.dark .kaca {
+  background-color: color-mix(in srgb, var(--c-surface) var(--kaca-surface-alfa), transparent);
+  background-image: linear-gradient(135deg, var(--kaca-kilau), rgba(255, 255, 255, 0) 40%);
+  border-color: var(--kaca-tepi);
+  box-shadow:
+    inset 0 1px 0 var(--kaca-kilau),
+    0 14px 34px -22px rgba(15, 23, 42, 0.22);
+}
+
+/* ----- 14e. Dropdown dan pop-up kecil: kaca nyata (area kecil, aman) ----- */
+.pop-masuk,
+.pop-atas {
+  background-color: color-mix(in srgb, var(--c-surface) 90%, transparent);
+  -webkit-backdrop-filter: blur(var(--kaca-blur)) saturate(var(--kaca-jenuh));
+  backdrop-filter: blur(var(--kaca-blur)) saturate(var(--kaca-jenuh));
+  box-shadow: inset 0 1px 0 var(--kaca-kilau), 0 18px 40px -18px rgba(15, 23, 42, 0.35);
+}
+
+/* ----- 14f. Pengaman performa dan kompatibilitas ----- */
+/* Browser tanpa backdrop-filter: kembali ke warna solid seperti semula */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  header.bg-navy { background-color: #1e3a8a; }
+  .pop-masuk, .pop-atas { background-color: var(--c-surface); }
+}
+/* Pengguna yang meminta transparansi dikurangi (pengaturan sistem) */
+@media (prefers-reduced-transparency: reduce) {
+  header.bg-navy {
+    background-color: #1e3a8a;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .pop-masuk, .pop-atas {
+    background-color: var(--c-surface);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+/* HP dan layar kecil: blur lebih tipis, dan animasi blur kartu dimatikan
+   (animasi filter di banyak kartu sekaligus paling berat di perangkat lemah) */
+@media (max-width: 767px) {
+  :root { --kaca-blur: 8px; }
+  [data-rv="tunggu"] { filter: none; }
+}
